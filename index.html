@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AURELLE — Elegance, Crafted to Last. Discover timeless haute joaillerie handcrafted in 18K champagne gold, ethically sourced diamonds, and luminous South Sea pearls." />
+  <meta name="theme-color" content="#27182B" />
+  <title>AURELLE | Elegance, Crafted to Last.</title>
+
+  <!-- Luxury Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <!-- Main Interaction & Animation Script -->
+  <script src="script.js" defer></script>
+</head>
+<body class="is-loading">
+
+  <!-- =========================================================
+       CINEMATIC PAGE LOADER
+       ========================================================= -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading AURELLE Boutique">
+    <div class="preloader__glow" aria-hidden="true"></div>
+    <div class="preloader__inner">
+      <svg class="preloader__emblem" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon class="draw-stroke" points="42,4 74,24 74,60 42,80 10,60 10,24" stroke="#DFC797" stroke-width="1" />
+        <polygon class="draw-stroke draw-stroke--delay" points="42,14 66,42 42,70 18,42" stroke="#C8A96E" stroke-width="1" />
+        <path class="draw-stroke draw-stroke--star" d="M42 26 C42 36 48 42 58 42 C48 42 42 48 42 58 C42 48 36 42 26 42 C36 42 42 36 42 26 Z" stroke="#FAF8F6" stroke-width="1" fill="rgba(223,199,151,0.16)" />
+      </svg>
+      <div class="preloader__wordmark" aria-hidden="true">
+        <span>A</span><span>U</span><span>R</span><span>E</span><span>L</span><span>L</span><span>E</span>
+      </div>
+      <p class="preloader__tagline">Elegance, Crafted to Last.</p>
+      <div class="preloader__bar" aria-hidden="true">
+        <span class="preloader__progress" id="preloaderProgress"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM DESKTOP CURSOR
+       ========================================================= -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing">
+      <span class="cursor-label" id="cursorLabel"></span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       A. PREMIUM NAVIGATION BAR
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <!-- Brand Logo -->
+      <a href="#home" class="brand-logo" aria-label="AURELLE Home">
+        <svg class="brand-logo__mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="22,3 39,13 39,31 22,41 5,31 5,13" stroke="currentColor" stroke-width="1.1" />
+          <polygon points="22,9 34,22 22,35 10,22" stroke="#C8A96E" stroke-width="1" />
+          <path d="M22 14.5 C22 19.5 24.5 22 29.5 22 C24.5 22 22 24.5 22 29.5 C22 24.5 19.5 22 14.5 22 C19.5 22 22 19.5 22 14.5 Z" fill="#C8A96E" />
+        </svg>
+        <span class="brand-logo__text">
+          <span class="brand-logo__name">AURELLE</span>
+          <span class="brand-logo__sub">HAUTE JOAILLERIE</span>
+        </span>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <ul class="nav-links" role="menubar">
+        <li role="none"><a href="#home" class="nav-link active" role="menuitem">Home</a></li>
+        <li role="none"><a href="#collections" class="nav-link" role="menuitem">Collections</a></li>
+        <li role="none"><a href="#bestsellers" class="nav-link" data-filter-jump="rings" role="menuitem">Rings</a></li>
+        <li role="none"><a href="#bestsellers" class="nav-link" data-filter-jump="necklaces" role="menuitem">Necklaces</a></li>
+        <li role="none"><a href="#bestsellers" class="nav-link" data-filter-jump="earrings" role="menuitem">Earrings</a></li>
+        <li role="none"><a href="#our-story" class="nav-link" role="menuitem">Our Story</a></li>
+      </ul>
+
+      <!-- Utility Icons -->
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="openSearchBtn" aria-label="Search jewellery">
+          <i data-lucide="search"></i>
+        </button>
+
+        <button type="button" class="icon-btn" id="openWishlistBtn" aria-label="Open wishlist">
+          <i data-lucide="heart"></i>
+          <span class="icon-badge" id="wishlistCount" aria-live="polite">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openBagBtn" aria-label="Open shopping bag">
+          <i data-lucide="shopping-bag"></i>
+          <span class="icon-badge" id="bagCount" aria-live="polite">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="Mobile Navigation">
+    <div class="mobile-drawer__backdrop" data-close-drawer></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__header">
+        <span class="brand-logo__name">AURELLE</span>
+        <button type="button" class="icon-btn" id="closeMobileMenu" aria-label="Close mobile menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="gold-divider"></div>
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#collections" class="mobile-nav-link">Collections</a></li>
+        <li><a href="#bestsellers" class="mobile-nav-link" data-filter-jump="rings">Rings</a></li>
+        <li><a href="#bestsellers" class="mobile-nav-link" data-filter-jump="necklaces">Necklaces</a></li>
+        <li><a href="#bestsellers" class="mobile-nav-link" data-filter-jump="earrings">Earrings</a></li>
+        <li><a href="#our-story" class="mobile-nav-link">Our Story</a></li>
+      </ul>
+      <div class="mobile-drawer__footer">
+        <p class="mobile-drawer__caption">PRIVATE SALON APPOINTMENTS</p>
+        <p class="mobile-drawer__note">Place Vendôme · Geneva · Mumbai</p>
+        <a href="#newsletter" class="btn btn--primary btn--full mobile-nav-link">Join the Maison</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search AURELLE Catalogue">
+    <div class="search-overlay__backdrop" data-close-search></div>
+    <div class="search-overlay__panel">
+      <div class="container">
+        <div class="search-overlay__top">
+          <span class="eyebrow">SEARCH THE MAISON</span>
+          <button type="button" class="icon-btn" id="closeSearchBtn" aria-label="Close search">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="search-input-wrap">
+          <i data-lucide="search"></i>
+          <input type="search" id="searchInput" placeholder="Search diamond rings, South Sea pearls, emerald..." autocomplete="off" />
+        </div>
+        <div class="search-results" id="searchResults" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist & Shopping Bag Slide-Out Drawer -->
+  <aside class="side-drawer" id="sideDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Atelier Selection">
+    <div class="side-drawer__backdrop" data-close-side-drawer></div>
+    <div class="side-drawer__panel">
+      <div class="side-drawer__header">
+        <div>
+          <span class="eyebrow" id="sideDrawerEyebrow">ATELIER SELECTION</span>
+          <h3 class="side-drawer__title" id="sideDrawerTitle">Your Shopping Bag</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeSideDrawerBtn" aria-label="Close panel">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="gold-divider"></div>
+      <div class="side-drawer__body" id="sideDrawerBody"></div>
+      <div class="side-drawer__footer" id="sideDrawerFooter"></div>
+    </div>
+  </aside>
+
+  <main id="mainContent">
+
+    <!-- =========================================================
+         B. CINEMATIC HERO SECTION
+         ========================================================= -->
+    <section class="hero" id="home" aria-label="AURELLE Editorial Showcase">
+      <!-- Ambient Background Layers -->
+      <div class="hero__aura hero__aura--lilac" aria-hidden="true"></div>
+      <div class="hero__aura hero__aura--gold" aria-hidden="true"></div>
+      <div class="hero__gold-frame" aria-hidden="true"></div>
+      <div class="sparkle-field" id="heroSparkles" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <!-- Left Editorial Copy -->
+        <div class="hero__content">
+          <div class="hero__eyebrow hero-stagger">
+            <span class="hero__eyebrow-line"></span>
+            <span>MAISON AURELLE · FINE JEWELLERY</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="line-mask"><span class="line-inner hero-stagger">Where <em>Elegance</em></span></span>
+            <span class="line-mask"><span class="line-inner hero-stagger">Becomes <em class="text-gold">Eternal.</em></span></span>
+          </h1>
+
+          <p class="hero__subtitle hero-stagger">
+            Discover extraordinary pieces designed to celebrate life's most beautiful moments.
+          </p>
+
+          <div class="hero__actions hero-stagger">
+            <a href="#collections" class="btn btn--primary magnetic" data-cursor="EXPLORE">
+              <span>Explore Collection</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#our-story" class="btn btn--ghost magnetic" data-cursor="STORY">
+              <span>Discover Our Story</span>
+            </a>
+          </div>
+
+          <div class="hero__credentials hero-stagger">
+            <div class="credential">
+              <span class="credential__label">CERTIFICATION</span>
+              <span class="credential__value">GIA Conflict-Free</span>
+            </div>
+            <span class="credential__sep" aria-hidden="true"></span>
+            <div class="credential">
+              <span class="credential__label">ALLOY</span>
+              <span class="credential__value">18K Recycled Gold</span>
+            </div>
+            <span class="credential__sep" aria-hidden="true"></span>
+            <div class="credential">
+              <span class="credential__label">CARE</span>
+              <span class="credential__value">Lifetime Atelier Polish</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Editorial Composition -->
+        <div class="hero__visual">
+          <!-- Decorative Rotating Gold Halo -->
+          <svg class="hero__orbital" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="210" cy="210" r="204" stroke="url(#goldOrbit)" stroke-width="0.8" stroke-dasharray="6 8" />
+            <circle cx="210" cy="210" r="184" stroke="rgba(200,169,110,0.28)" stroke-width="0.6" />
+            <defs>
+              <linearGradient id="goldOrbit" x1="0" y1="0" x2="420" y2="420" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#C8A96E" stop-opacity="0.85" />
+                <stop offset="0.5" stop-color="#D8CCE8" stop-opacity="0.3" />
+                <stop offset="1" stop-color="#C8A96E" stop-opacity="0.85" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Main Arched Editorial Image -->
+          <figure class="hero__arch-frame parallax-el" data-parallax-speed="0.06">
+            <div class="hero__arch-inner">
+              <img
+                src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1100&q=85"
+                alt="AURELLE sculpted 18K champagne gold and diamond haute joaillerie"
+                class="hero__main-img"
+                data-fallback-type="hero"
+              />
+              <div class="hero__image-sheen" aria-hidden="true"></div>
+            </div>
+          </figure>
+
+          <!-- Floating Secondary Jewellery Card -->
+          <aside class="hero__float-card hero__float-card--left float-slow" data-cursor="VIEW" data-quickview="diamond-solitaire">
+            <div class="hero__float-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=400&q=80"
+                alt="Diamond Solitaire Ring preview"
+                data-fallback-type="ring"
+              />
+            </div>
+            <div class="hero__float-meta">
+              <span class="hero__float-tag">SIGNATURE PIECE</span>
+              <strong class="hero__float-name">Diamond Solitaire</strong>
+              <span class="hero__float-price">$4,850</span>
+            </div>
+          </aside>
+
+          <!-- Floating Atelier Stamp -->
+          <div class="hero__float-badge float-reverse" aria-label="Handcrafted 18K Champagne Gold">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M14 2 C14 9 19 14 26 14 C19 14 14 19 14 26 C14 19 9 14 2 14 C9 14 14 9 14 2 Z" fill="#C8A96E" />
+            </svg>
+            <div>
+              <strong>Atelier Edition</strong>
+              <span>2026 Haute Collection</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Prompt -->
+      <a href="#collections" class="hero__scroll" aria-label="Scroll to Collections">
+        <span class="hero__scroll-text">SCROLL TO DISCOVER</span>
+        <span class="hero__scroll-line"><span></span></span>
+      </a>
+    </section>
+
+    <!-- Editorial Marquee Ribbon -->
+    <div class="maison-ribbon" aria-hidden="true">
+      <div class="maison-ribbon__track">
+        <span>ELEGANCE, CRAFTED TO LAST</span>
+        <span class="ribbon-star">✦</span>
+        <span>ETHICALLY SOURCED DIAMONDS</span>
+        <span class="ribbon-star">✦</span>
+        <span>18K CHAMPAGNE GOLD</span>
+        <span class="ribbon-star">✦</span>
+        <span>SOUTH SEA PEARLS</span>
+        <span class="ribbon-star">✦</span>
+        <span>HANDCRAFTED IN SMALL EDITIONS</span>
+        <span class="ribbon-star">✦</span>
+        <span>ELEGANCE, CRAFTED TO LAST</span>
+        <span class="ribbon-star">✦</span>
+        <span>ETHICALLY SOURCED DIAMONDS</span>
+        <span class="ribbon-star">✦</span>
+        <span>18K CHAMPAGNE GOLD</span>
+        <span class="ribbon-star">✦</span>
+        <span>SOUTH SEA PEARLS</span>
+        <span class="ribbon-star">✦</span>
+        <span>HANDCRAFTED IN SMALL EDITIONS</span>
+        <span class="ribbon-star">✦</span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         C. SHOP BY COLLECTION
+         ========================================================= -->
+    <section class="section collections" id="collections" aria-labelledby="collectionsHeading">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">CURATED CHAPTERS</span>
+            <h2 class="section-title" id="collectionsHeading">Shop by <em>Collection</em></h2>
+          </div>
+          <p class="section-lead">
+            Four distinctive worlds of fine jewellery, each composed with architectural restraint and luminous precious stones.
+          </p>
+        </div>
+
+        <div class="collections__grid">
+          <!-- Collection 1 -->
+          <article class="collection-card reveal" data-reveal-delay="0" data-cursor="EXPLORE" data-collection-select="all">
+            <div class="collection-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
+                alt="The Royal Collection — heirloom luxury jewellery"
+                loading="lazy"
+                data-fallback-type="royal"
+              />
+              <div class="collection-card__overlay"></div>
+              <span class="collection-card__index">01</span>
+            </div>
+            <div class="collection-card__content">
+              <span class="collection-card__meta">HEIRLOOM EDITION</span>
+              <h3 class="collection-card__title">The Royal Collection</h3>
+              <p class="collection-card__desc">Regal silhouettes crowned with rare gemstones and sculpted filigree.</p>
+              <span class="collection-card__link">
+                <span>Explore Chapter</span>
+                <i data-lucide="arrow-up-right"></i>
+              </span>
+            </div>
+          </article>
+
+          <!-- Collection 2 -->
+          <article class="collection-card collection-card--offset reveal" data-reveal-delay="120" data-cursor="EXPLORE" data-collection-select="rings">
+            <div class="collection-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=85"
+                alt="Eternal Diamonds — luminous diamond solitaires"
+                loading="lazy"
+                data-fallback-type="diamond"
+              />
+              <div class="collection-card__overlay"></div>
+              <span class="collection-card__index">02</span>
+            </div>
+            <div class="collection-card__content">
+              <span class="collection-card__meta">GIA CERTIFIED</span>
+              <h3 class="collection-card__title">Eternal Diamonds</h3>
+              <p class="collection-card__desc">Pure architectural brilliance cut to awaken light from every facet.</p>
+              <span class="collection-card__link">
+                <span>Explore Chapter</span>
+                <i data-lucide="arrow-up-right"></i>
+              </span>
+            </div>
+          </article>
+
+          <!-- Collection 3 -->
+          <article class="collection-card reveal" data-reveal-delay="220" data-cursor="EXPLORE" data-collection-select="earrings">
+            <div class="collection-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85"
+                alt="Golden Hour — 18K warm champagne gold jewellery"
+                loading="lazy"
+                data-fallback-type="gold"
+              />
+              <div class="collection-card__overlay"></div>
+              <span class="collection-card__index">03</span>
+            </div>
+            <div class="collection-card__content">
+              <span class="collection-card__meta">18K CHAMPAGNE GOLD</span>
+              <h3 class="collection-card__title">Golden Hour</h3>
+              <p class="collection-card__desc">Fluid hand-polished gold forms inspired by the warmth of twilight.</p>
+              <span class="collection-card__link">
+                <span>Explore Chapter</span>
+                <i data-lucide="arrow-up-right"></i>
+              </span>
+            </div>
+          </article>
+
+          <!-- Collection 4 -->
+          <article class="collection-card collection-card--offset reveal" data-reveal-delay="320" d
